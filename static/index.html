@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>DB Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container py-5">
+        <h1 class="text-center mb-5">Glass DB Viewer</h1>
+        
+        <!-- Панель подключения -->
+        <div class="glass-panel">
+            <h4>Подключение к SQLite</h4>
+            <form id="connectForm" class="row g-3">
+                <div class="col-auto">
+                    <input type="file" class="form-control" id="dbFile" accept=".sqlite,.db">
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Подключиться</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Панель запросов -->
+        <div class="glass-panel">
+            <h4>SQL Запрос</h4>
+            <div class="mb-3">
+                <textarea class="form-control" id="sqlQuery" rows="3">SELECT * FROM users LIMIT 10;</textarea>
+            </div>
+            <div class="mb-3">
+                <label>Маскировать колонки (через запятую):</label>
+                <input type="text" class="form-control" id="maskColumns" placeholder="email, phone">
+            </div>
+            <button class="btn btn-primary" onclick="runQuery()">Выполнить</button>
+        </div>
+
+        <!-- Результаты -->
+        <div class="glass-panel">
+            <h4>Результаты</h4>
+            <div class="table-responsive">
+                <table class="table table-striped" id="resultTable">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Дашборд (График) -->
+        <div class="glass-panel">
+            <h4>Дашборд</h4>
+            <canvas id="dashboardChart"></canvas>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
